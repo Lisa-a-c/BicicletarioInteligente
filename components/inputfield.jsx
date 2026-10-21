@@ -20,7 +20,7 @@ export default function InputField({label, placeholder, value,
 const styles = StyleSheet.create({
 
     viewInputField:{
-        width: width * 0.6,
+        width: width * 0.75,
         height: height * 0.11,
         flexDirection: 'column',
         backgroundColor:'#fff',
@@ -29,13 +29,13 @@ const styles = StyleSheet.create({
         display: 'flex',
     },
     textLabel:{
-        width: width * 0.6,
-        fontSize: 15,
+        width: width * 0.7,
+        fontSize: 18,
         color: '#000',
     },
     Input:{
-        width: width * 0.6,
-        height: height * 0.05,
+        width: width * 0.65,
+        height: height * 0.055,
         color: '#424242',
         backgroundColor:  '#D9D9D9',
         borderRadius: 10,

@@ -26,7 +26,7 @@ export default function intro() {
                 </Text>
                 <Pressable style={styles.PressableLogin} onPress={() => router.push("/login")}>
                     <Text style={styles.PressLoginText}>
-                        login
+                    Acesse aqui
                     </Text>
                 </Pressable>
 

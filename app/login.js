@@ -1,4 +1,4 @@
-import {View, Text, Alert} from 'react-native';
+import {View, Text, Alert, Pressable} from 'react-native';
 import { useState } from 'react';
 import styles from './loginStyles';
 import { router } from 'expo-router';
@@ -40,6 +40,16 @@ export default function login() {
                 <InputField label='E-MAIL:' placeholder="e-mail" value={email} onChangeText={setEmail}></InputField>
             </View>
             <ButtonUp text="LOGIN" onPress={() => {handleLogin()}}></ButtonUp>
+             <View style={styles.ViewSingin}>
+                <Text style={styles.LoginText}>
+                   Não possui cadastro ?
+                </Text>
+                <Pressable style={styles.PressableLogin} onPress={() => router.push("/signin")}>
+                 <Text style={styles.PressLoginText}>
+                    Acesse aqui
+                </Text>
+                </Pressable>
+            </View>
         </View>       
     );
 }

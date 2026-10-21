@@ -24,7 +24,7 @@
   },
   ViewTextoIntro:{
     width: width * 0.7,
-    height: height * 0.25,
+    height: height * 0.2,
     alignItems: 'center',
     backgroundColor: "#DBE2EF",
     borderRadius: 45,
@@ -32,7 +32,7 @@
   },
   IntroText:{
     width: width * 0.5,
-    height: height * 0.18,
+    height: height * 0.1,
     fontSize: 20,
     color: "#000",
     fontFamily: "Strait" ,
@@ -82,14 +82,14 @@
   },
   PressableLogin:{
     height: height * 0.035,
-    width: width * 0.12,
+    width: width * 0.22,
     backgroundColor: "#fff",
     justifyContent: 'center',
     alignItems: 'center', 
   },
   PressLoginText:{
     height: height * 0.03,
-    width: width * 0.1,
+    width: width * 0.2,
     fontSize: 15,
     color: "#3F72AF",
     fontFamily: "Strait" ,

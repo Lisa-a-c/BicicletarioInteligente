@@ -34,9 +34,54 @@ export default StyleSheet.create({
     alignItems:  'center',
   },
   textinstruction:{
-    width: width * 0.5,
-    height: height * 0.15,
+    width: width * 0.44,
+    height: height * 0.16,
     color:'#fff',
-    fontSize: 24,
+    fontSize: 30,
+    textAlign: 'center', 
+    //backgroundColor: '#a9c6e7',
+  },
+
+
+  //FORMATAÇÃO DO CADASTRO
+  /* ViewLogin:{
+    width:width * 0.7,
+    height: height * 0.055,
+    backgroundColor: "#fff",
+    flexDirection:'row',
+    justifyContent: 'center',
+    alignItems: 'center', 
+  },*/
+  ViewSingin:{
+  width:width * 0.7,
+    height: height * 0.055,
+    backgroundColor: "#fff",
+    flexDirection:'row',
+    justifyContent: 'center',
+    alignItems: 'center', 
+  },
+  LoginText:{
+    height: height * 0.035,
+    fontSize: 15,
+    color: "#000",
+    fontFamily: "Strait" ,
+    textAlign: 'justify',
+    backgroundColor: "#fff",
+  },
+  PressableLogin:{
+    height: height * 0.035,
+    width: width * 0.22,
+    backgroundColor: "#fff",
+    justifyContent: 'center',
+    alignItems: 'center', 
+  },
+  PressLoginText:{
+    height: height * 0.03,
+    width: width * 0.2,
+    fontSize: 15,
+    color: "#3F72AF",
+    fontFamily: "Strait" ,
+    textAlign: 'justify',
+    backgroundColor: "#fff",
   },
 });

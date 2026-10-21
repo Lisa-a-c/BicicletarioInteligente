@@ -5,28 +5,42 @@ export default function Layout() {
     <Stack>
       <Stack.Screen
         name="intro"
-        options={{
-            title: null,
-        }}
+       screenOptions={{
+        headerShown: false,
+      }}
       />
       <Stack.Screen
         name="signin"
-        options={{
-          title: null,
-        }}
+        screenOptions={{
+        headerShown: false,
+      }}
       />
       <Stack.Screen
         name="login"
         options={{
           title: null,
         }}
+        screenOptions={{
+        headerShown: false,}}
       />
       <Stack.Screen
         name="home"
         options={{
             title: null,
         }}
+        screenOptions={{
+        headerShown: false,}}
       />
+      <Stack.Screen
+      name="processando"
+        options={{
+            title: null,
+        }}
+        screenOptions={{
+        headerShown: false,}}
+      />
+
+      
     </Stack>
   );
 }
