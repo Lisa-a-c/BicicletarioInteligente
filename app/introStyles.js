@@ -1,100 +1,66 @@
- import { Dimensions, Pressable, StyleSheet } from "react-native"; 
+import { StyleSheet } from 'react-native';
 
-    const width = Dimensions.get("screen").width; //
-    const height = Dimensions.get("screen").height;
+const COLORS = {
+  background: '#fff',
+  card: '#DBE2EF',
+  text: '#000',
+  link: '#3F72AF',
+};
 
- export default StyleSheet.create({
-  // FORMATAÇÃO  DO BLOCO QUE CONTEM TODA A TELA
+const FONT = 'Strait';
+
+export default StyleSheet.create({
+  // mantendo header no topo
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.background,
     alignItems: 'center',
-    //justifyContent: 'center',
+    paddingTop: 24,
   },
 
-
-
-  //FORMATAÇÃO DO BLOCO QUE CONTEM A INTRODUÇÃO
-  ViewCentro:{
-    width: width * 0.9,
-    height: height * 0.35,
-    backgroundColor: "#fff",
+  body: {
+    flex: 1,
+    width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingBottom: 96, 
   },
-  ViewTextoIntro:{
-    width: width * 0.7,
-    height: height * 0.2,
-    alignItems: 'center',
-    backgroundColor: "#DBE2EF",
+
+  card: {
+    width: '72%',
+    paddingVertical: 32,
+    paddingHorizontal: 24,
+    backgroundColor: COLORS.card,
     borderRadius: 45,
+    alignItems: 'center',
     justifyContent: 'center',
+    marginBottom: 12,
   },
-  IntroText:{
-    width: width * 0.5,
-    height: height * 0.1,
+  cardText: {
     fontSize: 20,
-    color: "#000",
-    fontFamily: "Strait" ,
-    textAlign: 'left',
+    lineHeight: 28,
+    color: COLORS.text,
+    fontFamily: FONT,
+    textAlign: 'center',
   },
 
-  // FORMATAÇÃO DO BLOCO QUE CONTEM OS BOTÕES
-
-  ViewButton:{
-    width: width,
-    height: height * 0.25,
-    //backgroundColor: "#DBE2EF",
+  loginRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center', 
   },
-  PressableCadastro:{
-    width: width * 0.5,
-    height: height * 0.08,
-    backgroundColor: "#112D4E",
-    borderRadius: 50,
-    justifyContent: 'center',
-    alignItems: 'center', 
-  },
-  PressableText:{
-    fontSize: 20,
-    color: "#fff",
-    fontFamily: "Strait" ,
-    textAlign: 'justify',
-  },
-
-//formatação do textinho caso alguem já tenha cadastro
-  ViewLogin:{
-    width:width * 0.7,
-    height: height * 0.055,
-    backgroundColor: "#fff",
-    flexDirection:'row',
-    justifyContent: 'center',
-    alignItems: 'center', 
-  },
-  LoginText:{
-    height: height * 0.035,
+  loginText: {
     fontSize: 15,
-    color: "#000",
-    fontFamily: "Strait" ,
-    textAlign: 'justify',
-    backgroundColor: "#fff",
+    color: COLORS.text,
+    fontFamily: FONT,
   },
-  PressableLogin:{
-    height: height * 0.035,
-    width: width * 0.22,
-    backgroundColor: "#fff",
-    justifyContent: 'center',
-    alignItems: 'center', 
+  loginLink: {
+    marginLeft: 6,
+    paddingVertical: 8,
   },
-  PressLoginText:{
-    height: height * 0.03,
-    width: width * 0.2,
+  loginLinkText: {
     fontSize: 15,
-    color: "#3F72AF",
-    fontFamily: "Strait" ,
-    textAlign: 'justify',
-    backgroundColor: "#fff",
+    color: COLORS.link,
+    fontFamily: FONT,
   },
- });
- 
+});

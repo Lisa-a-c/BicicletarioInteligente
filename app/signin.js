@@ -1,5 +1,13 @@
 import React, { useState } from "react";
-import { View, KeyboardAvoidingView, Platform, Alert } from "react-native";
+import {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+  Alert,
+} from "react-native";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
@@ -67,44 +75,67 @@ export default function SignIn() {
     }
   };
 
-  return (
+      return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
         <Header />
 
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : "height"}
-          style={styles.ViewSignIn}
+          style={styles.keyboard}
         >
-          <InputField
-            label="NOME COMPLETO:"
-            placeholder="nome"
-            value={nome}
-            onChangeText={setNome}
-          />
+          <ScrollView
+            contentContainerStyle={styles.body}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            <View style={styles.card}>
+              <Text style={styles.cardText}>
+                Preencha seus dados para criar sua conta
+              </Text>
+            </View>
 
-          <InputField
-            label="E-MAIL:"
-            placeholder="fulano@gmail.com"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
+            <InputField
+              label="NOME COMPLETO:"
+              placeholder="nome"
+              value={nome}
+              onChangeText={setNome}
+            />
 
-          <InputField
-            label="TELEFONE (Opcional):"
-            placeholder="(11) 99999-9999"
-            value={telefone}
-            onChangeText={setTelefone}
-            keyboardType="phone-pad"
-          />
+            <InputField
+              label="E-MAIL:"
+              placeholder="nome@gmail.com"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
+
+            <InputField
+              label="TELEFONE (Opcional):"
+              placeholder="(99) 99999-9999"
+              value={telefone}
+              onChangeText={setTelefone}
+              keyboardType="phone-pad"
+            />
+
+            <ButtonUp
+              text={loading ? "CADASTRANDO..." : "CADASTRAR"}
+              onPress={handleSignIn}
+            />
+
+            <View style={styles.loginRow}>
+              <Text style={styles.loginText}>Já possui cadastro?</Text>
+              <Pressable
+                style={styles.loginLink}
+                hitSlop={8}
+                onPress={() => router.push("/login")}
+              >
+                <Text style={styles.loginLinkText}>Acesse aqui</Text>
+              </Pressable>
+            </View>
+          </ScrollView>
         </KeyboardAvoidingView>
-
-        <ButtonUp
-          text={loading ? "CADASTRANDO..." : "CADASTRAR"}
-          onPress={handleSignIn}
-        />
       </SafeAreaView>
     </SafeAreaProvider>
   );

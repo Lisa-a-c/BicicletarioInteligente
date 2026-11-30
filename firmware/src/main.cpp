@@ -14,13 +14,15 @@
  *   LED Verde    â GPIO 26
  */
 
+
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
+#include "secrets.h"
 
 //CONFIGURAÃÃES 
-const char* SSID     = "Desktop_F4027447"; //Desktop_F4027447 ou iPhone de Enzo
-const char* PASSWORD = "5078652003995932"; //5078652003995932 ou 11092007
+const char* SSID     = WIFI_SSID;
+const char* PASSWORD = WIFI_PASSWORD;
 
 const int TRIG_PIN = 25;
 const int ECHO_PIN = 34;

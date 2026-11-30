@@ -19,11 +19,10 @@ const style = StyleSheet.create({
 
     // FORMATAÇÃO DO HEADER
   ViewHeader: {
-    width: width * 0.9,
-    height: height * 0.15,
     backgroundColor: "#fff",
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
   },
   HeaderText: {
     fontSize: 22,

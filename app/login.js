@@ -8,6 +8,7 @@ import { apiService } from '../services/api';
 import Header from '../components/header';
 import InputField from '../components/inputfield';
 import ButtonUp from '../components/buttonSignup';
+import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -43,45 +44,44 @@ export default function Login() {
     }
   };
 
-  return (
-    <View style={styles.container}>
-      <Header />
+    return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+        <Header />
 
-      <View style={styles.ViewInstruction}>
-        <Text style={styles.textinstruction}>
-          Insira o Email cadastrado para acessar o monitoramento
-        </Text>
-      </View>
+        <View style={styles.body}>
+          <View style={styles.card}>
+            <Text style={styles.cardText}>
+              Insira o Email cadastrado para acessar o monitoramento
+            </Text>
+          </View>
 
-      <View style={styles.ViewLogin}>
-        <InputField
-          label="E-MAIL:"
-          placeholder="e-mail"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-      </View>
+          <InputField
+            label="E-MAIL:"
+            placeholder="nome@gmail.com"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
 
-      <ButtonUp
-        text={loading ? 'ENTRANDO...' : 'LOGIN'}
-        onPress={handleLogin}
-      />
+          <ButtonUp
+            text={loading ? 'ENTRANDO...' : 'LOGIN'}
+            onPress={handleLogin}
+          />
 
-      <View style={styles.ViewSingin}>
-        <Text style={styles.LoginText}>
-          Não possui cadastro?
-        </Text>
-        <Pressable
-          style={styles.PressableLogin}
-          onPress={() => router.push('/signin')}
-        >
-          <Text style={styles.PressLoginText}>
-            Acesse aqui
-          </Text>
-        </Pressable>
-      </View>
-    </View>
+          <View style={styles.signupRow}>
+            <Text style={styles.signupText}>Não possui cadastro?</Text>
+            <Pressable
+              style={styles.signupLink}
+              hitSlop={8}
+              onPress={() => router.push('/signin')}
+            >
+              <Text style={styles.signupLinkText}>Acesse aqui</Text>
+            </Pressable>
+          </View>
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }

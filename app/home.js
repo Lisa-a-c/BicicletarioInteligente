@@ -1,6 +1,10 @@
 import { View, Text, Image, Alert } from "react-native";
+import Header from "../components/header";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import { useState, useEffect, useRef } from "react";
+
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { apiService } from "../services/api";
 
 const logo = require("../assets/bikeLOGO.png");
 
@@ -12,7 +16,7 @@ const POLLING_INTERVAL_MS   = 1000;
 const DELAY_ALERTA_ROUBO_MS = 3000;
 const DISCOVERY_TIMEOUT_MS  = 30000;
 
-const DEBUG_IP = "http://192.168.1.205"; // ex: "http://192.168.0.101" ip da minha casa em cps
+const DEBUG_IP = "http://192.168.0.101"; // "http://192.168.0.101" ip_c ; "http://192.168.1.205" ip_r
 
 // definição da area de busca do arduino
 
@@ -118,6 +122,22 @@ export default function home() {
     }
   }
 
+  async function enviarAlertaEmail(vaga) {
+  try {
+    const salvo = await AsyncStorage.getItem("@Bicicletario:usuario");
+    const usuario = salvo ? JSON.parse(salvo) : null;
+    if (!usuario?.email) return;
+
+    await apiService.enviarAlertaIoT({
+      status: "ALERTA_VIOLACAO",
+      emailUsuario: usuario.email,
+      mensagemAlerta: `Bicicleta removida da vaga ${vaga ?? ""}! Verifique o acontecido`,
+    });
+  } catch (e) {
+    console.warn("Não foi possível enviar o alerta por e-mail:", e.message);
+  }
+}
+
   async function consultarSensor() {
     const url = esp32UrlRef.current;
     if (!url) return;
@@ -138,6 +158,7 @@ export default function home() {
             alertaDisparadoRef.current = true;
             ausenciaTimerRef.current   = null;
             setStatusSensor("alerta");
+            enviarAlertaEmail(selected?.label);
             Alert.alert(
               "ALERTA DE ROUBO",
               `Bicicleta removida da vaga ${selected?.label ?? ""}!`,
@@ -215,28 +236,33 @@ export default function home() {
     }
   }
 
-  return (
+    return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
-        <View style={styles.ViewHeader}>
-          <Image style={styles.logo} source={logo} />
-          <Text style={styles.HeaderText}>Monitoramento</Text>
-        </View>
+        <Header />
 
-        <View style={styles.ViewDrop}>
-          <Text style={styles.textDroplabel}>SELECIONE A VAGA :</Text>
-          <Droplist selected={selected} setSelected={setSelected} />
-        </View>
+        <View style={styles.body}>
+          <View style={styles.card}>
+            <Text style={styles.cardText}>
+              Selecione a vaga e ative o monitoramento da sua bicicleta
+            </Text>
+          </View>
 
-        <ButtonMonitoring
-          onPress={handleMonitor}
-          disabled={selected == null}
-          monitorando={monitorando}
-          statusSensor={statusSensor}
-          buscando={buscando}
-          esp32Conectado={!!esp32Url}
-          onReconectar={buscarESP32}
-        />
+          <View style={styles.selector}>
+            <Text style={styles.selectorLabel}>SELECIONE A VAGA:</Text>
+            <Droplist selected={selected} setSelected={setSelected} />
+          </View>
+
+          <ButtonMonitoring
+            onPress={handleMonitor}
+            disabled={selected == null}
+            monitorando={monitorando}
+            statusSensor={statusSensor}
+            buscando={buscando}
+            esp32Conectado={!!esp32Url}
+            onReconectar={buscarESP32}
+          />
+        </View>
       </SafeAreaView>
     </SafeAreaProvider>
   );
