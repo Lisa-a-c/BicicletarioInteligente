@@ -16,7 +16,7 @@ const POLLING_INTERVAL_MS   = 1000;
 const DELAY_ALERTA_ROUBO_MS = 3000;
 const DISCOVERY_TIMEOUT_MS  = 30000;
 
-const DEBUG_IP = "http://192.168.0.101"; // "http://192.168.0.101" ip_c ; "http://192.168.1.205" ip_r
+const DEBUG_IP = "http://192.168.0.100 "; // "http://192.168.0.104" ip_c ; "http://192.168.1.205" ip_r
 
 // definição da area de busca do arduino
 
@@ -225,7 +225,7 @@ export default function home() {
           return;
         }
       } catch {
-        Alert.alert("Sem conexão com o sensor", "Verifique se o ESP32 e o celular estÃ£o na mesma rede.");
+        Alert.alert("Sem conexão com o sensor", "Verifique se o ESP32 e o celular estão na mesma rede.");
         return;
       }
       await avisoESP32(true);

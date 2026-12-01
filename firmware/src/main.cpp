@@ -1,19 +1,4 @@
-/*
- * BicicletÃ¡rio Inteligente â Firmware ESP32
- * PlatformIO | Framework: Arduino
- *
- * Endpoints:
- *   GET  /ping     â { "device": "bicicletario" }
- *   GET  /status   â { "detected": bool, "distancia": float }
- *   POST /monitor  â body: { "monitoring": true|false }
- *
- * Pinos:
- *   HC-SR04 TRIG â GPIO 25
- *   HC-SR04 ECHO â GPIO 34
- *   LED Vermelho â GPIO 27
- *   LED Verde    â GPIO 26
- */
-
+//verifque sempre o ip do esp32 pelo serial monitor
 
 #include <Arduino.h>
 #include <WiFi.h>

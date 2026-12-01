@@ -1,5 +1,5 @@
 
-const BASE_URL = 'http://26.210.10.205:3000/api'
+const BASE_URL = 'http://192.168.0.107:3000/api' //sempre confira o ip gerado na sua maquina
 
 export const apiService = {
   // Cadastro de usuário
